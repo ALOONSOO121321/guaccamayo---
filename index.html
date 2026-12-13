@@ -448,7 +448,7 @@
     <div class="hero-banner">
       <div>
         <strong>🦜 Bienvenidos a Guacamayo</strong>
-        <div>Explora nuestros platos, entradas, bebestibles y postres preparados al momento.</div>
+        <div>Explora nuestros platos, entradas, acompañamientos, bebestibles y postres preparados al momento.</div>
       </div>
       <span id="statusBar" class="status-bar" style="margin-bottom: 0;">Conectando con Firebase...</span>
     </div>
@@ -471,6 +471,7 @@
             <select id="dishCategory">
               <option value="Platos">Platos</option>
               <option value="Entradas">Entradas</option>
+              <option value="Acompañamiento">Acompañamiento</option>
               <option value="Bebestibles">Bebestibles</option>
               <option value="Postres">Postres</option>
             </select>
@@ -502,6 +503,7 @@
       <button class="chip active" data-cat="Todos">Todos</button>
       <button class="chip" data-cat="Platos">Platos</button>
       <button class="chip" data-cat="Entradas">Entradas</button>
+      <button class="chip" data-cat="Acompañamiento">Acompañamiento</button>
       <button class="chip" data-cat="Bebestibles">Bebestibles</button>
       <button class="chip" data-cat="Postres">Postres</button>
     </div>
@@ -573,7 +575,9 @@
       if (!box) return;
       const url = window.location.href;
       box.innerHTML = "";
-      new QRCode(box, { text: url, width: 170, height: 170 });
+      if (typeof QRCode === "function") {
+        new QRCode(box, { text: url, width: 170, height: 170 });
+      }
       document.getElementById("qrUrlText").textContent = url;
     }
 
@@ -757,8 +761,16 @@
       renderMenu();
     });
 
-    await seedIfEmpty();
-    startRealtimeMenu();
+    async function init() {
+      try {
+        await seedIfEmpty();
+      } catch (err) {
+        statusBar.textContent = "Aviso al inicializar datos: " + err.message;
+      }
+      startRealtimeMenu();
+    }
+
+    init();
   </script>
 </body>
 </html>
