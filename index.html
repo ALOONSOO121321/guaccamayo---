@@ -687,7 +687,7 @@
       try {
         const id = document.getElementById("editId").value;
         const name = document.getElementById("dishName").value.trim();
-        const price = Number(document.getElementById("dishPrice").value);
+        const price = category === "Agregado" ? 0 : Number(document.getElementById("dishPrice").value);
         const category = document.getElementById("dishCategory").value;
         const desc = document.getElementById("dishDesc").value.trim();
         const file = document.getElementById("dishPhotoFile").files[0];
