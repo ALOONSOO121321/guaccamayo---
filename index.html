@@ -687,9 +687,10 @@
       try {
         const id = document.getElementById("editId").value;
         const name = document.getElementById("dishName").value.trim();
-        const price = category === "Agregado" ? 0 : Number(document.getElementById("dishPrice").value);
         const category = document.getElementById("dishCategory").value;
         const desc = document.getElementById("dishDesc").value.trim();
+        const rawPrice = Number(document.getElementById("dishPrice").value);
+        const price = category === "Agregado" ? 0 : rawPrice;
         const file = document.getElementById("dishPhotoFile").files[0];
 
         const existing = id ? allDishes.find((x) => x.id === id) : null;
