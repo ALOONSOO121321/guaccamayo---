@@ -32,15 +32,103 @@
       color: var(--ink);
       line-height: 1.45;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .macaw-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .macaw-flight {
+      position: absolute;
+      opacity: 0.24;
+      will-change: transform;
+    }
+
+    .macaw-1 {
+      top: 14%;
+      left: -180px;
+      width: 150px;
+      animation: flyRight 26s linear infinite;
+    }
+
+    .macaw-2 {
+      top: 52%;
+      right: -180px;
+      width: 135px;
+      animation: flyLeft 32s linear infinite;
+      animation-delay: -9s;
+    }
+
+    .macaw-3 {
+      top: 78%;
+      left: -160px;
+      width: 120px;
+      animation: flyRight 36s linear infinite;
+      animation-delay: -18s;
+    }
+
+    .macaw-bob {
+      animation: wingBob 2.4s ease-in-out infinite;
+    }
+
+    .macaw-wing-a {
+      transform-box: fill-box;
+      transform-origin: 48% 52%;
+      animation: flapWing 0.65s ease-in-out infinite;
+    }
+
+    .macaw-wing-b {
+      transform-box: fill-box;
+      transform-origin: 48% 52%;
+      animation: flapWing 0.65s ease-in-out infinite reverse;
+    }
+
+    @keyframes flyRight {
+      0% { transform: translateX(-180px) translateY(0px); }
+      25% { transform: translateX(28vw) translateY(-18px); }
+      50% { transform: translateX(55vw) translateY(12px); }
+      75% { transform: translateX(82vw) translateY(-14px); }
+      100% { transform: translateX(calc(100vw + 200px)) translateY(0px); }
+    }
+
+    @keyframes flyLeft {
+      0% { transform: translateX(180px) translateY(0px) scaleX(-1); }
+      25% { transform: translateX(-28vw) translateY(16px) scaleX(-1); }
+      50% { transform: translateX(-55vw) translateY(-14px) scaleX(-1); }
+      75% { transform: translateX(-82vw) translateY(10px) scaleX(-1); }
+      100% { transform: translateX(calc(-100vw - 200px)) translateY(0px) scaleX(-1); }
+    }
+
+    @keyframes wingBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes flapWing {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(22deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .macaw-flight, .macaw-bob, .macaw-wing-a, .macaw-wing-b {
+        animation: none !important;
+      }
     }
 
     .feather-strip {
+      position: relative;
+      z-index: 2;
       height: 6px;
       background: linear-gradient(90deg, #d9381e 0%, #f97316 28%, #eab308 52%, #0d7a75 78%, #1d4ed8 100%);
     }
 
     header {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -94,7 +182,7 @@
 
     button {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
       padding: 8px 14px;
       border-radius: 10px;
@@ -126,10 +214,16 @@
       background: #fff6f6;
     }
 
-    .container { max-width: 1040px; margin: 0 auto; padding: 20px 18px 60px; }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
 
     .hero-banner {
-      background: linear-gradient(120deg, rgba(13, 122, 117, 0.1), rgba(217, 56, 30, 0.08), rgba(234, 179, 8, 0.12));
+      background: linear-gradient(120deg, rgba(13, 122, 117, 0.12), rgba(217, 56, 30, 0.10), rgba(234, 179, 8, 0.14));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px 18px;
@@ -139,6 +233,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      backdrop-filter: blur(4px);
     }
 
     .hero-banner strong {
@@ -173,7 +268,7 @@
     }
 
     .card {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       border-top: 4px solid var(--tropical);
       border-radius: 16px;
@@ -238,7 +333,7 @@
     .card-actions { display: flex; gap: 8px; margin-top: 8px; }
 
     .admin-panel, .qr-panel {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       border-left: 5px solid var(--accent);
       border-radius: 16px;
@@ -282,6 +377,50 @@
   </style>
 </head>
 <body>
+  <div class="macaw-bg" aria-hidden="true">
+    <svg class="macaw-flight macaw-1" viewBox="0 0 180 110">
+      <g class="macaw-bob">
+        <path d="M18 68 L62 56 L50 76 L26 84 Z" fill="#0d7a75" />
+        <path d="M22 76 L58 64 L48 80 Z" fill="#eab308" />
+        <ellipse cx="82" cy="56" rx="28" ry="15" transform="rotate(-12 82 56)" fill="#d9381e" />
+        <circle cx="108" cy="46" r="11" fill="#d9381e" />
+        <path d="M101 44 Q108 38 115 44 Q109 50 101 44 Z" fill="#fffaf2" />
+        <circle cx="111" cy="44" r="2.2" fill="#172326" />
+        <path d="M117 44 Q130 47 123 58 Q116 54 116 48 Z" fill="#2b2d42" />
+        <path class="macaw-wing-a" d="M66 52 Q84 18 104 42 Q86 58 66 52 Z" fill="#eab308" />
+        <path class="macaw-wing-b" d="M64 56 Q80 34 98 48 Q80 62 64 56 Z" fill="#0d7a75" />
+      </g>
+    </svg>
+
+    <svg class="macaw-flight macaw-2" viewBox="0 0 180 110">
+      <g class="macaw-bob">
+        <path d="M18 68 L62 56 L50 76 L26 84 Z" fill="#1d4ed8" />
+        <path d="M22 76 L58 64 L48 80 Z" fill="#eab308" />
+        <ellipse cx="82" cy="56" rx="28" ry="15" transform="rotate(-12 82 56)" fill="#eab308" />
+        <circle cx="108" cy="46" r="11" fill="#eab308" />
+        <path d="M101 44 Q108 38 115 44 Q109 50 101 44 Z" fill="#fffaf2" />
+        <circle cx="111" cy="44" r="2.2" fill="#172326" />
+        <path d="M117 44 Q130 47 123 58 Q116 54 116 48 Z" fill="#2b2d42" />
+        <path class="macaw-wing-a" d="M66 52 Q84 18 104 42 Q86 58 66 52 Z" fill="#d9381e" />
+        <path class="macaw-wing-b" d="M64 56 Q80 34 98 48 Q80 62 64 56 Z" fill="#0d7a75" />
+      </g>
+    </svg>
+
+    <svg class="macaw-flight macaw-3" viewBox="0 0 180 110">
+      <g class="macaw-bob">
+        <path d="M18 68 L62 56 L50 76 L26 84 Z" fill="#d9381e" />
+        <path d="M22 76 L58 64 L48 80 Z" fill="#0d7a75" />
+        <ellipse cx="82" cy="56" rx="28" ry="15" transform="rotate(-12 82 56)" fill="#0d7a75" />
+        <circle cx="108" cy="46" r="11" fill="#0d7a75" />
+        <path d="M101 44 Q108 38 115 44 Q109 50 101 44 Z" fill="#fffaf2" />
+        <circle cx="111" cy="44" r="2.2" fill="#172326" />
+        <path d="M117 44 Q130 47 123 58 Q116 54 116 48 Z" fill="#2b2d42" />
+        <path class="macaw-wing-a" d="M66 52 Q84 18 104 42 Q86 58 66 52 Z" fill="#f97316" />
+        <path class="macaw-wing-b" d="M64 56 Q80 34 98 48 Q80 62 64 56 Z" fill="#eab308" />
+      </g>
+    </svg>
+  </div>
+
   <div class="feather-strip"></div>
   <header>
     <div class="topbar">
